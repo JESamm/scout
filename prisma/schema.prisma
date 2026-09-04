@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String?
+  createdAt DateTime @default(now())
+  persona   Persona[]
+  tasks     Task[]
+}
+
+model Persona {
+  id        String   @id @default(uuid())
+  type      String   // "Cedric" or "Sassy"
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Task {
+  id        String   @id @default(uuid())
+  title     String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}
